@@ -53,7 +53,10 @@ Drive → forced stop (fuel/parts/water) → scavenge under pressure → escape 
 
 - **Persistent vs disposable car.** One nursed-forever vehicle (loss hurts) vs steal-a-new-one-every-few-miles. This decides the whole loop.
 - **Time split.** Driving-majority with brief stops, vs roughly even drive/scavenge split.
-- Stack specifics (renderer, engine reuse from sibling projects) — TBD before first code.
+- Stack specifics — **candidate approved 2026-08-27, pending final lock:**
+  - Renderer/engine base: `daggerfall-js-source` `src/render/renderer.js` (WebGL2, antialias off, sun + ambient + point lights + emission; sky/precipitation modules; procedural character geometry in `src/characters/rewrite/`).
+  - Zombie pathing: `project-final` `src/game/navmesh.js` (Recast-style bake → `findPath(chf, start, goal, opts)`; `bakeNavData`/`hydrateBakedNav` allow per-stop pre-bake). Sole import is `surfaceY` from `terrain.js`.
+  - Scope of use: navmesh drives Rhombies on foot at scavenge stops only; the car on open road never touches it.
 
 ## 7. Process Rules
 
