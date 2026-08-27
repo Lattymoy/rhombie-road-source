@@ -65,3 +65,15 @@ Drive → forced stop (fuel/parts/water) → scavenge under pressure → escape 
 - Root-cause fixes only. No band-aids, no silent placeholders.
 - "Known limitation" / "deferred" / "accepted tradeoff" require Mac's explicit approval.
 - Grep first. Review code, don't assume.
+
+## 8. World & road — v1 architecture (shipped 2026-08-27)
+
+- Everything derives from `(seed, position)` through pure hashing — no stored world, no chunks. Query any window, get the same answer forever (`src/core/rng.js`). No `Math.random` anywhere in `src/`.
+- `s` = distance along the highway. It is the loop metric and the world's primary coordinate.
+- Highway: deterministic heading walk (fast jitter + slow drift), Catmull-Rom smoothed, incremental point cache (`src/world/highway.js`). Flat in v1 — elevation joins with the renderer.
+- Biomes: bands along `s`, hashed lengths, no-repeat picks, blended borders (`src/world/biomes.js`). Palette + ground colors in config.
+- Junctions: at most one per 1.4 km window, merge clamped inside the window — spacing guaranteed by construction, window index = junction id (`src/world/junctions.js`). Exit → cubic out-ramp → town main street parallel to the highway → cubic return-ramp → merge.
+- Towns: drive-throughs, not cul-de-sacs. Main street + up to 2 cross streets, slot-pitched buildings on both sides (no overlap by construction); every town guarantees ≥1 GAS and ≥1 STORE — fuel is why you stop (`src/world/towns.js`).
+- Road network graph over any `s`-window: nodes + typed edges (HIGHWAY / RAMP / STREET / CROSS) with window-independent ids; feeds gameplay and the future navmesh bake (`src/world/roadNetwork.js`).
+- Facade: `createWorld(seed)` (`src/world/world.js`) — nothing outside `src/world` imports generators directly. Debug top-down map: `npm run dev`.
+- All tunables in `src/world/config.js`. Seven suites in `test-harness/`, runnable with zero dependencies.

@@ -3,3 +3,9 @@
 Rhombie Road — low-poly comedic long-drive zombie survival.
 
 Start with [BIBLE.md](BIBLE.md). The bible is law.
+
+## World v1
+
+- `npm run dev` — top-down debug map (seed box, distance slider, drag to pan, wheel to zoom).
+- `npm test` — pure-node test harness, no install needed (`test-harness/run.mjs`).
+- Entry point for code: `createWorld(seed)` in `src/world/world.js`. Architecture in BIBLE.md §8.
