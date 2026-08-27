@@ -13,8 +13,8 @@ import { catmullRom, norm, sub, rot90 } from '../core/curve.js';
 
 export function createHighway(su, cfg) {
   const C = cfg.highway;
-  const pts = [{ x: 0, y: 0 }];  // control point i sits at s = i * segmentLength
-  const headings = [0];          // heading of segment i (pts[i] -> pts[i+1]); starts due +x
+  const pts = [{ x: 0, y: 0 }]; // control point i sits at s = i * segmentLength
+  const headings = [0]; // heading of segment i (pts[i] -> pts[i+1]); starts due +x
 
   function delta(i) {
     const fast = (hash01(su, 'hwyF', i) * 2 - 1) * C.maxTurnFast;

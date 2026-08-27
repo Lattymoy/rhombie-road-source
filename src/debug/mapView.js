@@ -23,7 +23,8 @@ export function drawMap(ctx, world, view) {
   const step = 60;
   for (let s = sMin; s < sMax; s += step) {
     const b = world.biomeAt(s + step / 2);
-    ctx.strokeStyle = b.edgeT < 1 && b.neighbor ? blendHex(b.ground, b.neighbor.ground, 0.5 - b.edgeT / 2) : b.ground;
+    ctx.strokeStyle =
+      b.edgeT < 1 && b.neighbor ? blendHex(b.ground, b.neighbor.ground, 0.5 - b.edgeT / 2) : b.ground;
     ctx.lineWidth = 1400;
     ctx.beginPath();
     const a = world.highway.pos(s);

@@ -77,19 +77,41 @@ export function createTown(townSeed, cfg, frame) {
   const angle = Math.atan2(dir.y, dir.x);
 
   // AABB over streets + building corners, padded — the renderer's cull volume later.
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  let minX = Infinity,
+    minY = Infinity,
+    maxX = -Infinity,
+    maxY = -Infinity;
   const grow = (p) => {
-    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
-    minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
   };
-  grow(mainA); grow(mainB);
-  for (const c of crossStreets) { grow(c.aEnd); grow(c.bEnd); }
+  grow(mainA);
+  grow(mainB);
+  for (const c of crossStreets) {
+    grow(c.aEnd);
+    grow(c.bEnd);
+  }
   for (const b of buildings) {
     const r = (Math.abs(b.w) + Math.abs(b.d)) / 2; // cheap conservative corner radius
-    grow({ x: b.x - r, y: b.y - r }); grow({ x: b.x + r, y: b.y + r });
+    grow({ x: b.x - r, y: b.y - r });
+    grow({ x: b.x + r, y: b.y + r });
   }
   const pad = 12;
   const bounds = { minX: minX - pad, minY: minY - pad, maxX: maxX + pad, maxY: maxY + pad };
 
-  return { seed: townSeed, center, dir, side, angle, halfLen: half, mainA, mainB, crossStreets, buildings, bounds };
+  return {
+    seed: townSeed,
+    center,
+    dir,
+    side,
+    angle,
+    halfLen: half,
+    mainA,
+    mainB,
+    crossStreets,
+    buildings,
+    bounds,
+  };
 }

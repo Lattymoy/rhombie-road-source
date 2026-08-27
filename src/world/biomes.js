@@ -8,26 +8,27 @@ import { lerp } from '../core/curve.js';
 export function createBiomes(su, cfg) {
   const C = cfg.biomes;
   const n = C.palette.length;
-  const bounds = [0];  // bounds[k] .. bounds[k+1] is band k
-  const types = [];    // palette index per band
+  const bounds = [0]; // bounds[k] .. bounds[k+1] is band k
+  const types = []; // palette index per band
 
   function extend() {
     const k = types.length;
     const length = lerp(C.minLen, C.maxLen, hash01(su, 'bioL', k));
     // No-repeat pick: offset 1..n-1 from the previous type can never land on it.
-    const pick = k === 0
-      ? hashU32(su, 'bioT', k) % n
-      : (types[k - 1] + 1 + (hashU32(su, 'bioT', k) % (n - 1))) % n;
+    const pick =
+      k === 0 ? hashU32(su, 'bioT', k) % n : (types[k - 1] + 1 + (hashU32(su, 'bioT', k) % (n - 1))) % n;
     types.push(pick);
     bounds.push(bounds[k] + length);
   }
 
   function bandIndex(s) {
     while (bounds[bounds.length - 1] <= s) extend();
-    let lo = 0, hi = types.length - 1;
+    let lo = 0,
+      hi = types.length - 1;
     while (lo < hi) {
       const m = (lo + hi) >> 1;
-      if (bounds[m + 1] <= s) lo = m + 1; else hi = m;
+      if (bounds[m + 1] <= s) lo = m + 1;
+      else hi = m;
     }
     return lo;
   }
@@ -38,9 +39,11 @@ export function createBiomes(su, cfg) {
   function at(s) {
     s = Math.max(0, s);
     const k = bandIndex(s);
-    const start = bounds[k], end = bounds[k + 1];
+    const start = bounds[k],
+      end = bounds[k + 1];
     const b = C.palette[types[k]];
-    const dLeft = s - start, dRight = end - s;
+    const dLeft = s - start,
+      dRight = end - s;
     const edgeT = Math.min(1, Math.min(dLeft, dRight) / C.blendHalf);
     let neighbor = null;
     if (dLeft <= dRight) {

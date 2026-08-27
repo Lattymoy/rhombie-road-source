@@ -33,7 +33,10 @@ export function buildNetwork(world, s0, s1) {
   // Highway spine: nodes at every junction exit/merge in range plus the two query boundaries,
   // edges between consecutive events.
   const junctions = world.junctionsIn(s0, s1);
-  const events = [{ s: Math.max(0, s0), id: `bnd:${Math.max(0, s0)}` }, { s: s1, id: `bnd:${s1}` }];
+  const events = [
+    { s: Math.max(0, s0), id: `bnd:${Math.max(0, s0)}` },
+    { s: s1, id: `bnd:${s1}` },
+  ];
   for (const j of junctions) {
     events.push({ s: j.exitS, id: `hx:${j.id}:exit` });
     events.push({ s: j.mergeS, id: `hx:${j.id}:merge` });
@@ -42,8 +45,14 @@ export function buildNetwork(world, s0, s1) {
   const uniq = events.filter((e, i) => i === 0 || e.s - events[i - 1].s > 1);
   for (const e of uniq) addNode(e.id, H.pos(e.s), 'HIGHWAY');
   for (let i = 0; i + 1 < uniq.length; i++) {
-    addEdge(`hwy:${uniq[i].id}:${uniq[i + 1].id}`, 'HIGHWAY', uniq[i].id, uniq[i + 1].id,
-      sampleHighway(uniq[i].s, uniq[i + 1].s), cfg.highway.width);
+    addEdge(
+      `hwy:${uniq[i].id}:${uniq[i + 1].id}`,
+      'HIGHWAY',
+      uniq[i].id,
+      uniq[i + 1].id,
+      sampleHighway(uniq[i].s, uniq[i + 1].s),
+      cfg.highway.width,
+    );
   }
 
   // Per junction: ramps + town streets. Main street is split at every cross-street node so the

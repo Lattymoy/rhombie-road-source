@@ -17,9 +17,15 @@ export default async function (t) {
     for (let i = 0; i < town.buildings.length; i++) {
       const a = town.buildings[i];
       const mainClear = Math.abs(a.v) - a.d / 2;
-      t.assert(mainClear >= C.streetWidth / 2 + C.setback - 0.01, `bldg ${i} clear of main street (town ${j.id})`);
+      t.assert(
+        mainClear >= C.streetWidth / 2 + C.setback - 0.01,
+        `bldg ${i} clear of main street (town ${j.id})`,
+      );
       for (const c of town.crossStreets) {
-        t.assert(Math.abs(a.u - c.u) - a.w / 2 >= C.crossWidth / 2 - 0.01, `bldg ${i} clear of cross street (town ${j.id})`);
+        t.assert(
+          Math.abs(a.u - c.u) - a.w / 2 >= C.crossWidth / 2 - 0.01,
+          `bldg ${i} clear of cross street (town ${j.id})`,
+        );
       }
       for (let k = i + 1; k < town.buildings.length; k++) {
         const b = town.buildings[k];
@@ -27,8 +33,13 @@ export default async function (t) {
         t.assert(!overlap, `bldgs ${i}/${k} do not overlap (town ${j.id})`);
       }
       const r = (a.w + a.d) / 2;
-      t.assert(a.x - r >= town.bounds.minX && a.x + r <= town.bounds.maxX && a.y - r >= town.bounds.minY && a.y + r <= town.bounds.maxY,
-        `bldg ${i} inside bounds (town ${j.id})`);
+      t.assert(
+        a.x - r >= town.bounds.minX &&
+          a.x + r <= town.bounds.maxX &&
+          a.y - r >= town.bounds.minY &&
+          a.y + r <= town.bounds.maxY,
+        `bldg ${i} inside bounds (town ${j.id})`,
+      );
     }
   }
 }

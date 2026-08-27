@@ -32,7 +32,7 @@ Slots, not parts. No bolt-by-bolt assembly, no wrench minigames.
   4. Fuel tank
   5. Roof rack
   6. Wildcard
-- Every item is one object with stats. A lawnmower engine and a V8 are the same *shape* of thing with different numbers.
+- Every item is one object with stats. A lawnmower engine and a V8 are the same _shape_ of thing with different numbers.
 - One drag to install, one drag to swap. That is the entire interaction.
 - Depth comes from combos, not complexity: heavy armor kills speed, a big tank is more weight to haul, etc.
 
@@ -65,6 +65,7 @@ Drive → forced stop (fuel/parts/water) → scavenge under pressure → escape 
 - Root-cause fixes only. No band-aids, no silent placeholders.
 - "Known limitation" / "deferred" / "accepted tradeoff" require Mac's explicit approval.
 - Grep first. Review code, don't assume.
+- Gates on every commit and every deploy: lint → format:check → typecheck → test. Never `--no-verify`.
 
 ## 8. World & road — v1 architecture (shipped 2026-08-27)
 

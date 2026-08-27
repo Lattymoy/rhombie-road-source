@@ -6,8 +6,10 @@ const GOLD = 0x9e3779b9;
 
 // murmur3-style finalizer — good avalanche, cheap.
 function mix(h) {
-  h ^= h >>> 16; h = Math.imul(h, 0x21f0aaad);
-  h ^= h >>> 15; h = Math.imul(h, 0x735a2d97);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x21f0aaad);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x735a2d97);
   h ^= h >>> 15;
   return h >>> 0;
 }

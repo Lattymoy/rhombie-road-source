@@ -50,12 +50,18 @@ export function createJunctions(su, cfg, highway) {
       // Handles along the local travel directions keep both ramp ends tangent-continuous:
       // with the road they leave, and with the main street they land on.
       const outRoad = sampleCubic(
-        P0, add(P0, scale(tExit, dOut)),
-        sub(town.mainA, scale(town.dir, dOut)), town.mainA, 16,
+        P0,
+        add(P0, scale(tExit, dOut)),
+        sub(town.mainA, scale(town.dir, dOut)),
+        town.mainA,
+        16,
       );
       const returnRoad = sampleCubic(
-        town.mainB, add(town.mainB, scale(town.dir, dRet)),
-        sub(P5, scale(tMerge, dRet)), P5, 16,
+        town.mainB,
+        add(town.mainB, scale(town.dir, dRet)),
+        sub(P5, scale(tMerge, dRet)),
+        P5,
+        16,
       );
 
       j = { id: w, exitS, mergeS, midS, side, apex, town, outRoad, returnRoad };

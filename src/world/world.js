@@ -39,12 +39,20 @@ export function createWorld(seed, overrides) {
         biomeSamples.push({ s, id: b.id });
       }
       const js = junctions.inRange(s0, s1).map((j) => ({
-        id: j.id, exitS: j.exitS, mergeS: j.mergeS, side: j.side, apex: j.apex,
+        id: j.id,
+        exitS: j.exitS,
+        mergeS: j.mergeS,
+        side: j.side,
+        apex: j.apex,
         buildings: j.town.buildings.map((b) => ({ x: b.x, y: b.y, w: b.w, d: b.d, type: b.type })),
       }));
       const net = buildNetwork(world, s0, s1);
       return {
-        seed: String(seed), s0, s1, biomeSamples, junctions: js,
+        seed: String(seed),
+        s0,
+        s1,
+        biomeSamples,
+        junctions: js,
         nodes: net.nodes.map((n) => n.id),
         edges: net.edges.map((e) => ({ id: e.id, kind: e.kind })),
       };

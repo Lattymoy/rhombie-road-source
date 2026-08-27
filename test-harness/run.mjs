@@ -8,16 +8,24 @@ const dir = new URL('./tests/', import.meta.url);
 let totalPass = 0;
 let totalFail = 0;
 
-for (const f of readdirSync(dir).filter((f) => f.endsWith('.test.mjs')).sort()) {
+for (const f of readdirSync(dir)
+  .filter((f) => f.endsWith('.test.mjs'))
+  .sort()) {
   const t = {
     pass: 0,
     failures: [],
-    assert(cond, msg) { cond ? this.pass++ : this.failures.push(msg); },
-    eq(a, b, msg) { this.assert(a === b, `${msg} (got ${a}, want ${b})`); },
-    close(a, b, eps, msg) { this.assert(Math.abs(a - b) <= eps, `${msg} (got ${a}, want ${b} ±${eps})`); },
+    assert(cond, msg) {
+      cond ? this.pass++ : this.failures.push(msg);
+    },
+    eq(a, b, msg) {
+      this.assert(a === b, `${msg} (got ${a}, want ${b})`);
+    },
+    close(a, b, eps, msg) {
+      this.assert(Math.abs(a - b) <= eps, `${msg} (got ${a}, want ${b} ±${eps})`);
+    },
   };
   try {
-    const mod = await import(new URL(f, dir));
+    const mod = await import(new URL(f, dir).href);
     await mod.default(t);
   } catch (e) {
     t.failures.push(`threw: ${e && e.stack ? e.stack : e}`);

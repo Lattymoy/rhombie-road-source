@@ -5,10 +5,10 @@
 import { createWorld } from './world/world.js';
 import { drawMap } from './debug/mapView.js';
 
-const canvas = document.getElementById('map');
+const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('map'));
 const ctx = canvas.getContext('2d');
-const seedInput = document.getElementById('seed');
-const distInput = document.getElementById('dist');
+const seedInput = /** @type {HTMLInputElement} */ (document.getElementById('seed'));
+const distInput = /** @type {HTMLInputElement} */ (document.getElementById('dist'));
 const sval = document.getElementById('sval');
 const hud = document.getElementById('hud');
 
@@ -37,16 +37,24 @@ distInput.addEventListener('input', () => {
   view.centerS = Number(distInput.value);
   render();
 });
-canvas.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  view.scale = Math.min(8, Math.max(0.25, view.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
-  render();
-}, { passive: false });
+canvas.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault();
+    view.scale = Math.min(8, Math.max(0.25, view.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+    render();
+  },
+  { passive: false },
+);
 
 // Drag: horizontal motion travels along s, vertical motion slides laterally off the road.
 let drag = null;
-canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; });
-window.addEventListener('pointerup', () => { drag = null; });
+canvas.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('pointerup', () => {
+  drag = null;
+});
 window.addEventListener('pointermove', (e) => {
   if (!drag) return;
   view.centerS = Math.max(0, view.centerS - (e.clientX - drag.x) / view.scale);

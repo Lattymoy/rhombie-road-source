@@ -1,25 +1,65 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Rhombie Road — world debug map</title>
-<style>
-  html,body{margin:0;height:100%;background:#1b1d1a;color:#ddd;font:13px/1.4 monospace;overflow:hidden}
-  #bar{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:6px 10px;background:#242621;border-bottom:1px solid #3a3d36;z-index:2}
-  #bar input[type=text]{width:110px;background:#1b1d1a;color:#ddd;border:1px solid #4a4d44;padding:2px 5px}
-  #bar input[type=range]{flex:1}
-  canvas{display:block}
-  #hud{position:fixed;bottom:8px;left:10px;background:#242621cc;padding:4px 8px;border:1px solid #3a3d36;z-index:2}
-</style>
-</head>
-<body>
-<div id="bar">
-  <label>seed <input id="seed" type="text" value="rhombie"></label>
-  <label style="flex:1;display:flex;gap:6px;align-items:center">s <input id="dist" type="range" min="0" max="30000" step="10" value="400"></label>
-  <span id="sval"></span>
-</div>
-<canvas id="map"></canvas>
-<div id="hud"></div>
-<script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Rhombie Road — world debug map</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1b1d1a;
+        color: #ddd;
+        font: 13px/1.4 monospace;
+        overflow: hidden;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 6px 10px;
+        background: #242621;
+        border-bottom: 1px solid #3a3d36;
+        z-index: 2;
+      }
+      #bar input[type='text'] {
+        width: 110px;
+        background: #1b1d1a;
+        color: #ddd;
+        border: 1px solid #4a4d44;
+        padding: 2px 5px;
+      }
+      #bar input[type='range'] {
+        flex: 1;
+      }
+      canvas {
+        display: block;
+      }
+      #hud {
+        position: fixed;
+        bottom: 8px;
+        left: 10px;
+        background: #242621cc;
+        padding: 4px 8px;
+        border: 1px solid #3a3d36;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <label>seed <input id="seed" type="text" value="rhombie" /></label>
+      <label style="flex: 1; display: flex; gap: 6px; align-items: center"
+        >s <input id="dist" type="range" min="0" max="30000" step="10" value="400"
+      /></label>
+      <span id="sval"></span>
+    </div>
+    <canvas id="map"></canvas>
+    <div id="hud"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
