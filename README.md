@@ -14,3 +14,7 @@ Start with [BIBLE.md](BIBLE.md). The bible is law.
 
 Pre-commit (husky): `npm run check` = lint → format:check → typecheck → test. Never bypass with `--no-verify`.
 CI: every push to main runs the same gates, builds, and deploys to gh-pages: https://lattymoy.github.io/rhombie-road-source/
+
+## First-person walk
+
+`walk.html` (linked from the map page): WASD + mouse, Shift to sprint, `?seed=` for a different world. Engine notes in BIBLE.md §9.

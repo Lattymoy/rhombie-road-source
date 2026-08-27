@@ -53,7 +53,7 @@ Drive → forced stop (fuel/parts/water) → scavenge under pressure → escape 
 
 - **Persistent vs disposable car.** One nursed-forever vehicle (loss hurts) vs steal-a-new-one-every-few-miles. This decides the whole loop.
 - **Time split.** Driving-majority with brief stops, vs roughly even drive/scavenge split.
-- Stack specifics — **candidate approved 2026-08-27, pending final lock:**
+- Stack specifics — **LOCKED 2026-08-27** (superseded by §9: custom in-repo engine; the daggerfall renderer served as the architectural pattern, not a dependency):
   - Renderer/engine base: `daggerfall-js-source` `src/render/renderer.js` (WebGL2, antialias off, sun + ambient + point lights + emission; sky/precipitation modules; procedural character geometry in `src/characters/rewrite/`).
   - Zombie pathing: `project-final` `src/game/navmesh.js` (Recast-style bake → `findPath(chf, start, goal, opts)`; `bakeNavData`/`hydrateBakedNav` allow per-stop pre-bake). Sole import is `surfaceY` from `terrain.js`.
   - Scope of use: navmesh drives Rhombies on foot at scavenge stops only; the car on open road never touches it.
@@ -78,3 +78,12 @@ Drive → forced stop (fuel/parts/water) → scavenge under pressure → escape 
 - Road network graph over any `s`-window: nodes + typed edges (HIGHWAY / RAMP / STREET / CROSS) with window-independent ids; feeds gameplay and the future navmesh bake (`src/world/roadNetwork.js`).
 - Facade: `createWorld(seed)` (`src/world/world.js`) — nothing outside `src/world` imports generators directly. Debug top-down map: `npm run dev`.
 - All tunables in `src/world/config.js`. Seven suites in `test-harness/`, runnable with zero dependencies.
+
+## 9. Engine v1 — custom flat-shade WebGL2 (shipped 2026-08-27)
+
+- Stack decision resolved: a purpose-built engine in this repo. Patterned on `daggerfall-js-source`'s renderer architecture (single program, uniform layout, static mesh upload discipline) with its texture-archive pipeline deliberately dropped — Rhombie Road is vertex-colored flat shading. `project-final`'s navmesh remains the plan for Rhombie pathing at stops.
+- `src/engine/`: `renderer.js` (WebGL2, one flat-shade program, directional sun + ambient, exponential fog whose color is also the clear color), `meshBuilder.js` (quad/box emitters with flat per-face normals), `camera.js` (FPS yaw/pitch), `input.js` (WASD + pointer lock).
+- `src/render/worldMesh.js`: a world window becomes one static mesh — biome-colored ground tiles (nearest-`s` lookup via a highway sample table), road ribbons with highway center dashes, extruded buildings. The builder is pure (headless-tested); the chunk manager rebuilds when the player strays 120 m. **Coordinate mapping is fixed here and nowhere else**: generator `(x, y)` → 3D `(x, 0, y)`, +Y up. Terrain elevation plugs in here later.
+- `src/game/`: `player.js` (ground-plane movement on the camera basis, town-frame building collision, `s`-tracking by bracketed local search), `walk.js` + `walk.html` (first-person entry; `window.__walk` is the standing probe hook).
+- Layer offsets: roads at y 0.05, dashes 0.09 — 0.02 z-fought the ground at distance under 24-bit depth.
+- Verified headless: Playwright + SwiftShader probe rendered 93 frames, walked forward (`s` 200 → 205), zero console errors, screenshot reviewed.
